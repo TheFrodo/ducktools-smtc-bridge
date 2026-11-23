@@ -7,10 +7,17 @@ from pathlib import Path
 FROZEN = bool(getattr(sys, "frozen", False))
 
 
+_BUNDLE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
+
+
 def resource(name: str) -> Path:
     """Datei aus assets/ – im Exe-Build aus dem entpackten Bundle."""
-    base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
-    return base / "assets" / name
+    return _BUNDLE / "assets" / name
+
+
+def bundled(name: str) -> Path:
+    """Datei aus dem Projektstamm (LICENSE, THIRD-PARTY-NOTICES.txt)."""
+    return _BUNDLE / name
 
 
 def app_dir() -> Path:

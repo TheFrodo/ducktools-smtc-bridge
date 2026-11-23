@@ -15,6 +15,9 @@ echo --- Installiere Abhaengigkeiten ---
 "%VENV%\Scripts\python.exe" -m pip install --upgrade pip >nul
 "%VENV%\Scripts\python.exe" -m pip install -r requirements.txt pyinstaller || goto :fail
 
+echo --- Lizenzhinweise ---
+"%VENV%\Scripts\python.exe" scripts\third_party_notices.py || goto :fail
+
 echo --- Baue Exe ---
 "%VENV%\Scripts\pyinstaller.exe" --noconfirm --clean --distpath dist --workpath "%BUILD%\work" bridge.spec || goto :fail
 

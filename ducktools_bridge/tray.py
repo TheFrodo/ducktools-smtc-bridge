@@ -58,6 +58,7 @@ def run(settings: Settings, server_error: str | None) -> None:
         pystray.MenuItem("Mit Windows starten", toggle_autostart, checked=lambda item: system.autostart_enabled()),
         pystray.MenuItem("Einstellungen bearbeiten", edit_settings),
         pystray.MenuItem("Log-Ordner öffnen", lambda icon, item: system.open_path(paths.log_dir())),
+        pystray.MenuItem("Lizenzen", open_url(f"{s.base_url}/third-party-notices"), enabled=ok),
         pystray.MenuItem("Neu starten", restart),
         pystray.Menu.SEPARATOR,
         pystray.MenuItem("Beenden", quit_),

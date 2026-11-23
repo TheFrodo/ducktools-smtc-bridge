@@ -59,7 +59,9 @@ def _layout(title: str, body: str, script: str = "") -> str:
 <header><img src="/logo.png" alt=""><div><h1>DuckTools <span>SMTC-Bridge</span></h1>
 <div class="sub">v{APP_VERSION} · Windows-Mediensteuerung als lokale API</div></div></header>
 {body}
-<footer>{escape(APP_NAME)} v{APP_VERSION} · Teil von DuckTools</footer>
+<footer>{escape(APP_NAME)} v{APP_VERSION} · Teil von DuckTools ·
+<a href="/license">Lizenz (MIT)</a> · <a href="/third-party-notices">Drittanbieter</a><br>
+Idee &amp; API-Format nach der SMTC-Bridge von <a href="https://nutty.gg/" target="_blank" rel="noopener">nutty</a></footer>
 </main>{script}</body></html>"""
 
 

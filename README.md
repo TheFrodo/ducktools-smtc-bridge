@@ -133,7 +133,16 @@ ducktools_bridge/
 └─ paths.py      Pfade (Skript & Exe)
 ```
 
-## Hinweis
+## Lizenz
 
-DuckTools ist ein unabhängiges Projekt. Die Idee und das API-Format stammen von der SMTC-Bridge von **nutty**
-([nutty.gg](https://nutty.gg/)).
+- **Code:** [MIT](LICENSE).
+- **Ausgenommen:** DuckTools-Name, Maskottchen und Logo (`assets/`). Alle Rechte vorbehalten. Sie dürfen nur
+  unverändert zum Bauen und Weitergeben dieser Software genutzt werden. Wer forkt, ersetzt sie bitte durch eigene Grafiken.
+- **Drittanbieter:** Die Exe enthält Python, pystray (LGPL-3.0), Pillow und pywinrt. Die Lizenztexte stehen in
+  [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) (erzeugt mit `scripts/third_party_notices.py`), liegen jedem
+  Release bei und sind in der laufenden Bridge unter `/third-party-notices` bzw. im Tray-Menü → *Lizenzen* abrufbar.
+
+## Danke
+
+Idee und API-Format stammen von der [SMTC-Bridge](https://github.com/nuttylmao/smtc-bridge) von **nutty**
+([nutty.gg](https://nutty.gg/)). Diese Bridge ist eine eigenständige Neuentwicklung und steht in keiner Verbindung zu nutty.

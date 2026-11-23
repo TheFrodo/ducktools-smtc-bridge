@@ -34,6 +34,8 @@ class BridgeServer(ThreadingHTTPServer):
         self._static = {
             "/favicon.ico": ("image/x-icon", paths.resource("icon.ico")),
             "/logo.png": ("image/png", paths.resource("logo.png")),
+            "/license": ("text/plain; charset=utf-8", paths.bundled("LICENSE")),
+            "/third-party-notices": ("text/plain; charset=utf-8", paths.bundled("THIRD-PARTY-NOTICES.txt")),
         }
         super().__init__((settings.host, settings.port), Handler)
 

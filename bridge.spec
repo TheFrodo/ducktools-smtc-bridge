@@ -20,6 +20,8 @@ a = Analysis(
         (str(root / "assets" / "icon.ico"), "assets"),
         (str(root / "assets" / "tray.png"), "assets"),
         (str(root / "assets" / "logo.png"), "assets"),
+        (str(root / "LICENSE"), "."),
+        (str(root / "THIRD-PARTY-NOTICES.txt"), "."),
     ],
     hiddenimports=collect_submodules("winrt") + ["pystray._win32"],
     excludes=["tkinter", "unittest", "pydoc", "test"],
