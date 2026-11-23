@@ -1,0 +1,47 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Abhängigkeiten
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Exe bauen
+        run: pyinstaller --noconfirm --clean bridge.spec
+
+      - name: Prüfsumme
+        shell: pwsh
+        run: |
+          $h = (Get-FileHash dist/DuckTools-SMTC-Bridge.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  DuckTools-SMTC-Bridge.exe" | Out-File -Encoding ascii dist/DuckTools-SMTC-Bridge.exe.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DuckTools-SMTC-Bridge
+          path: dist/*
+
+      - name: Release anlegen
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" dist/DuckTools-SMTC-Bridge.exe dist/DuckTools-SMTC-Bridge.exe.sha256 `
+            --title "DuckTools SMTC-Bridge ${{ github.ref_name }}" --notes-file RELEASE_NOTES.md
