@@ -115,7 +115,8 @@ Ergebnis: `dist\DuckTools-SMTC-Bridge.exe`. Die Build-Umgebung liegt unter `%LOC
 Zum Entwickeln ohne Exe: `python -m ducktools_bridge` (mit installierten `requirements.txt`).
 
 **Release:** Version in `ducktools_bridge/__init__.py` erhöhen, committen, Tag `vX.Y.Z` pushen –
-GitHub Actions baut die Exe und legt das Release an.
+GitHub Actions baut die Exe und legt das Release an. Tags mit Bindestrich (z.B. `v1.1.0-beta.1`) werden als
+Pre-Release veröffentlicht. Der Download-Button in DuckTools nimmt immer das neueste Release, auch ein Pre-Release.
 
 Icons neu erzeugen: `python scripts/make_icons.py assets/maskottchen.webp`
 

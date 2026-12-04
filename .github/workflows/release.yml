@@ -48,5 +48,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Tags mit Bindestrich (z.B. v1.1.0-beta.1) werden als Pre-Release veröffentlicht
+          $pre = if ("${{ github.ref_name }}".Contains("-")) { "--prerelease" } else { "--latest" }
           gh release create "${{ github.ref_name }}" dist/DuckTools-SMTC-Bridge.exe dist/DuckTools-SMTC-Bridge.exe.sha256 dist/THIRD-PARTY-NOTICES.txt dist/LICENSE `
-            --title "DuckTools SMTC-Bridge ${{ github.ref_name }}" --notes-file RELEASE_NOTES.md
+            --title "DuckTools SMTC-Bridge ${{ github.ref_name }}" --notes-file RELEASE_NOTES.md $pre
