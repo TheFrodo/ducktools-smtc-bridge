@@ -3,9 +3,6 @@
 Alle WinRT-Aufrufe laufen in einer eigenen asyncio-Schleife in einem Hintergrund-Thread.
 HTTP-Anfragen holen sich über `MediaService.snapshot()` einen Schnappschuss; kommen Anfragen
 schneller als `min_interval`, wird der letzte Schnappschuss wiederverwendet.
-
-Das JSON-Format ist kompatibel zur SMTC-Bridge von nutty (gleiche Feldnamen), damit
-bestehende Now-Playing-Overlays ohne Änderung funktionieren.
 """
 
 from __future__ import annotations

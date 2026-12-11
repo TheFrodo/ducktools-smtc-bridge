@@ -4,10 +4,6 @@ Kleines Tray-Programm für Windows, das die **Windows-Mediensteuerung (SMTC)** a
 Damit zeigt das **Now-Playing-Overlay von DuckTools** den aktuellen Song – aus Spotify, YouTube Music, dem Browser
 oder jedem anderen Player, der in der Windows-Lautstärke-/Medienanzeige auftaucht. Keine Spotify-API, kein Login.
 
-Das JSON-Format ist **kompatibel zur [SMTC-Bridge von nutty](https://github.com/nuttylmao/smtc-bridge)**
-(gleicher Port, gleiche Feldnamen). Overlays, die für das Original gebaut sind, funktionieren unverändert.
-Der Code ist eine eigenständige Neuentwicklung.
-
 ## Schnellstart
 
 1. `DuckTools-SMTC-Bridge.exe` aus den [Releases](../../releases) laden und starten.
@@ -89,14 +85,14 @@ allowed_origins = *       ; oder z.B. https://twitch.ducktools.de, null
 url = https://twitch.ducktools.de
 ```
 
-Nach Änderungen im Tray-Menü **Neu starten**. Ist der Port belegt (z.B. weil noch nuttys Bridge läuft),
+Nach Änderungen im Tray-Menü **Neu starten**. Ist der Port belegt (z.B. weil noch eine andere Bridge läuft),
 meldet die Bridge das per Benachrichtigung und im Tray-Menü.
 
 Logs: `%LOCALAPPDATA%\DuckTools\SMTC-Bridge\logs\bridge.log`
 
-## Unterschiede zum Original
+## Funktionen
 
-- Cover mit korrektem Bildtyp (das Original kennzeichnet z.B. Spotify-PNGs als JPEG)
+- Cover mit korrektem Bildtyp (z.B. Spotify-Cover als PNG statt fälschlich als JPEG)
 - Private-Network-Access-Header für Zugriffe von https-Seiten
 - Statusseite mit Live-Vorschau, Quellenliste auch als JSON, `/health`
 - Autostart über die Registry statt PowerShell-Verknüpfung
@@ -142,8 +138,3 @@ ducktools_bridge/
 - **Drittanbieter:** Die Exe enthält Python, pystray (LGPL-3.0), Pillow und pywinrt. Die Lizenztexte stehen in
   [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) (erzeugt mit `scripts/third_party_notices.py`), liegen jedem
   Release bei und sind in der laufenden Bridge unter `/third-party-notices` bzw. im Tray-Menü → *Lizenzen* abrufbar.
-
-## Danke
-
-Idee und API-Format stammen von der [SMTC-Bridge](https://github.com/nuttylmao/smtc-bridge) von **nutty**
-([nutty.gg](https://nutty.gg/)). Diese Bridge ist eine eigenständige Neuentwicklung und steht in keiner Verbindung zu nutty.

@@ -60,8 +60,7 @@ def _layout(title: str, body: str, script: str = "") -> str:
 <div class="sub">v{APP_VERSION} · Windows-Mediensteuerung als lokale API</div></div></header>
 {body}
 <footer>{escape(APP_NAME)} v{APP_VERSION} · Teil von DuckTools ·
-<a href="/license">Lizenz (MIT)</a> · <a href="/third-party-notices">Drittanbieter</a><br>
-Idee &amp; API-Format nach der SMTC-Bridge von <a href="https://nutty.gg/" target="_blank" rel="noopener">nutty</a></footer>
+<a href="/license">Lizenz (MIT)</a> · <a href="/third-party-notices">Drittanbieter</a></footer>
 </main>{script}</body></html>"""
 
 
@@ -94,9 +93,7 @@ def status_page(base_url: str, ducktools_url: str, listen: str) -> str:
   <table>
     <tr><td>Lauscht auf</td><td><code>{escape(listen)}</code></td></tr>
     <tr><td>Now Playing</td><td><code>GET {escape(np_url)}</code></td></tr>
-    <tr><td>Quellen</td><td><code>GET {escape(base_url)}/sessions</code> (HTML, <code>?format=json</code> für JSON)</td></tr>
-    <tr><td>Format</td><td>kompatibel zur SMTC-Bridge von nutty</td></tr>
-  </table>
+    <tr><td>Quellen</td><td><code>GET {escape(base_url)}/sessions</code> (HTML, <code>?format=json</code> für JSON)</td></tr>  </table>
 </section>"""
     script = """<script>
 (() => {

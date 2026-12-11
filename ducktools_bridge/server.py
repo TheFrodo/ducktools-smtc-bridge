@@ -2,7 +2,7 @@
 
 Endpunkte:
   GET /              Statusseite mit Live-Vorschau
-  GET /now-playing   aktueller Medienstatus als JSON (kompatibel zu nutty's SMTC-Bridge)
+  GET /now-playing   aktueller Medienstatus als JSON
   GET /sessions      aktive Medienquellen (HTML, ?format=json für JSON)
   GET /health        {"ok": true, ...}
 """
